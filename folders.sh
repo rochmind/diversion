@@ -1,5 +1,5 @@
- Filename: folders.sh
-# This file should be sourced
+# Filename: folders.sh
+# Usage: source folders.sh
 
-alias diversion="cd ~/repos/diversion"
-
+export DIVERSION_DIR="$(cd "$(dirname "${BASH_SOURCE:-$0}")" && pwd)"
+alias diversion='cd "$DIVERSION_DIR"'
