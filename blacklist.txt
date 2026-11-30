@@ -1,3 +1,5 @@
+# Generated: 2026-11-30 03:44:11 UTC
+# Domains: 290
 0.0.0.0 4.sophosxl.net
 0.0.0.0 a15-tb.isnssdk.com
 0.0.0.0 a16-tb.isnssdk.com

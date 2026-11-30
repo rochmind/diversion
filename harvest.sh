@@ -60,14 +60,25 @@ LC_ALL=C awk '
 ' "$TMP_RAW" | LC_ALL=C sort -u > "${OUT_FILE}.tmp"
 
 mv "${OUT_FILE}.tmp" "$OUT_FILE"
+GENERATED_AT="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 
 if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
-  BEFORE_BL="$(wc -l < "${SCRIPT_DIR}/blacklist.txt" | tr -d ' ')"
-  LC_ALL=C sort -u "${SCRIPT_DIR}/blacklist.txt" -o "${SCRIPT_DIR}/blacklist.txt"
-  LC_ALL=C comm -23 "${SCRIPT_DIR}/blacklist.txt" "$OUT_FILE" > "${SCRIPT_DIR}/blacklist.txt.tmp"
+  TMP_BL_BODY="$(mktemp)"
+  LC_ALL=C awk '
+    /^# (Generated|Domains):/ { next }
+    { print }
+  ' "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_BODY"
+
+  BL_COUNT="$(grep -c '^0\.0\.0\.0 ' "$TMP_BL_BODY" || true)"
+  {
+    echo "# Generated: ${GENERATED_AT}"
+    echo "# Domains: ${BL_COUNT}"
+    cat "$TMP_BL_BODY"
+  } > "${SCRIPT_DIR}/blacklist.txt.tmp"
+
   mv "${SCRIPT_DIR}/blacklist.txt.tmp" "${SCRIPT_DIR}/blacklist.txt"
-  AFTER_BL="$(wc -l < "${SCRIPT_DIR}/blacklist.txt" | tr -d ' ')"
-  echo "  -> Pruned $((BEFORE_BL - AFTER_BL)) duplicates already in $(basename "$OUT_FILE"); blacklist.txt now has ${AFTER_BL} unique custom domains."
+  rm -f "$TMP_BL_BODY"
+  echo "  -> Updated blacklist.txt header (${BL_COUNT} custom domains)."
 fi
 
 echo "==> Done! Fetched: ${fetched}, Failed: ${failed}, Upstream domains: $(wc -l < "$OUT_FILE")"
