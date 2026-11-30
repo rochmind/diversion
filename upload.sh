@@ -34,4 +34,9 @@ printf '%s | %s bytes | %s domains (%s)\n' \
   "$LINE_COUNT" \
   "$DELTA_FMT" >> ./stat.txt
 
+# 4. Keep only entries from the last 7 days in stat.txt
+CUTOFF_UTC="$(date -u -d '7 days ago' '+%Y-%m-%dT%H:%M:%SZ')"
+LC_ALL=C awk -v cutoff="$CUTOFF_UTC" '$1 >= cutoff' ./stat.txt > ./stat.txt.tmp
+mv ./stat.txt.tmp ./stat.txt
+
 echo "==> Blocklist updated: ${LINE_COUNT} domains (${DELTA_FMT}), ${SIZE_BYTES} bytes."
