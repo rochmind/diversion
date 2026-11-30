@@ -1,0 +1,35 @@
+name: Update DNS Blocklists
+
+on:
+  schedule:
+    # Runs daily at 16:00 UTC (03:00 AM AEDT / 02:00 AM AEST)
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-lists:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run upload.sh (harvest + stat update)
+        run: |
+          chmod +x ./harvest.sh ./upload.sh
+          ./upload.sh
+
+      - name: Commit and push if blocklist changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@://github.com"
+          git add output.txt stat.txt
+          if git diff --cached --quiet; then
+            echo "No blocklist changes detected; skipping commit."
+            exit 0
+          fi
+          COUNT="$(wc -l < output.txt | tr -d ' ')"
+          git commit -m "chore: update blocklist (${COUNT} unique domains)"
+          git push
