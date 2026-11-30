@@ -10,7 +10,7 @@ trap 'rm -f "$TMP_PREV"' EXIT
 
 if [ -f ./output.txt ]; then
   cp ./output.txt "$TMP_PREV"
-  PREV_COUNT="$(wc -l < "$TMP_PREV" | tr -d ' ')"
+  PREV_COUNT="$(grep -c '^0\.0\.0\.0 ' "$TMP_PREV" || true)"
 fi
 
 # 1. Run harvest into output.txt
@@ -24,7 +24,7 @@ fi
 
 # 3. Record timestamp, byte size, and unique domain count
 SIZE_BYTES="$(wc -c < ./output.txt | tr -d ' ')"
-LINE_COUNT="$(wc -l < ./output.txt | tr -d ' ')"
+LINE_COUNT="$(grep -c '^0\.0\.0\.0 ' ./output.txt || true)"
 DELTA=$((LINE_COUNT - PREV_COUNT))
 DELTA_FMT="$(printf '%+d' "$DELTA")"
 

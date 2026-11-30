@@ -59,8 +59,14 @@ LC_ALL=C awk '
   }
 ' "$TMP_RAW" | LC_ALL=C sort -u > "${OUT_FILE}.tmp"
 
-mv "${OUT_FILE}.tmp" "$OUT_FILE"
 GENERATED_AT="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+OUT_COUNT="$(wc -l < "${OUT_FILE}.tmp" | tr -d ' ')"
+{
+  echo "# Generated: ${GENERATED_AT}"
+  echo "# Domains: ${OUT_COUNT}"
+  cat "${OUT_FILE}.tmp"
+} > "$OUT_FILE"
+rm -f "${OUT_FILE}.tmp"
 
 if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
   TMP_BL_BODY="$(mktemp)"
@@ -81,4 +87,4 @@ if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
   echo "  -> Updated blacklist.txt header (${BL_COUNT} custom domains)."
 fi
 
-echo "==> Done! Fetched: ${fetched}, Failed: ${failed}, Upstream domains: $(wc -l < "$OUT_FILE")"
+echo "==> Done! Fetched: ${fetched}, Failed: ${failed}, Upstream domains: ${OUT_COUNT}"
