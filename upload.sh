@@ -1,10 +1,37 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-#source folders.sh
-#bash ./harvest.sh
-#stat -c %s harvest.txt >> stat.txt
-#sort harvest.txt | uniq > output.txt
-#stat -c %s output.txt >> stat.txt
-git add output.txt
-git commit -m "latest update"
-git push
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE:-$0}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+PREV_COUNT=0
+TMP_PREV="$(mktemp)"
+trap 'rm -f "$TMP_PREV"' EXIT
+
+if [ -f ./output.txt ]; then
+  cp ./output.txt "$TMP_PREV"
+  PREV_COUNT="$(wc -l < "$TMP_PREV" | tr -d ' ')"
+fi
+
+# 1. Run harvest into output.txt
+bash ./harvest.sh ./urls.txt ./output.txt
+
+# 2. Only log to stat.txt if output.txt actually changed
+if [ -s "$TMP_PREV" ] && cmp -s "$TMP_PREV" ./output.txt; then
+  echo "==> No changes in output.txt; skipping stat update."
+  exit 0
+fi
+
+# 3. Record timestamp, byte size, and unique domain count
+SIZE_BYTES="$(wc -c < ./output.txt | tr -d ' ')"
+LINE_COUNT="$(wc -l < ./output.txt | tr -d ' ')"
+DELTA=$((LINE_COUNT - PREV_COUNT))
+DELTA_FMT="$(printf '%+d' "$DELTA")"
+
+printf '%s | %s bytes | %s domains (%s)\n' \
+  "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" \
+  "$SIZE_BYTES" \
+  "$LINE_COUNT" \
+  "$DELTA_FMT" >> ./stat.txt
+
+echo "==> Blocklist updated: ${LINE_COUNT} domains (${DELTA_FMT}), ${SIZE_BYTES} bytes."
