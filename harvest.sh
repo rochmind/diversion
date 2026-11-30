@@ -14,7 +14,7 @@ TMP_RAW="$(mktemp)"
 TMP_ONE="$(mktemp)"
 trap 'rm -f "$TMP_RAW" "$TMP_ONE"' EXIT
 
-echo "==> Harvesting blocklists from $(basename "$URL_FILE")..."
+echo "==> Harvesting upstream blocklists from $(basename "$URL_FILE")..."
 fetched=0
 failed=0
 
@@ -23,7 +23,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   [[ -z "$url" || "$url" == \#* ]] && continue
 
   echo "  -> Fetching: $url"
-  if curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 --retry-delay 2 "$url" -o "$TMP_ONE"; then
+  if curl -fsSL --connect-timeout 30 --max-time 120 --retry 3 --retry-delay 2 "$url" -o "$TMP_ONE"; then
     cat "$TMP_ONE" >> "$TMP_RAW"
     printf '\n' >> "$TMP_RAW"
     ((fetched++)) || true
@@ -38,13 +38,7 @@ if [ "$fetched" -eq 0 ]; then
   exit 1
 fi
 
-if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
-  echo "  -> Including local custom blacklist.txt..."
-  cat "${SCRIPT_DIR}/blacklist.txt" >> "$TMP_RAW"
-  printf '\n' >> "$TMP_RAW"
-fi
-
-echo "==> Normalizing & deduplicating domains..."
+echo "==> Normalizing & deduplicating upstream domains into $(basename "$OUT_FILE")..."
 LC_ALL=C awk '
   {
     sub(/\r$/, "")
@@ -66,4 +60,14 @@ LC_ALL=C awk '
 ' "$TMP_RAW" | LC_ALL=C sort -u > "${OUT_FILE}.tmp"
 
 mv "${OUT_FILE}.tmp" "$OUT_FILE"
-echo "==> Done! Fetched: ${fetched}, Failed: ${failed}, Unique domains: $(wc -l < "$OUT_FILE")"
+
+if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
+  BEFORE_BL="$(wc -l < "${SCRIPT_DIR}/blacklist.txt" | tr -d ' ')"
+  LC_ALL=C sort -u "${SCRIPT_DIR}/blacklist.txt" -o "${SCRIPT_DIR}/blacklist.txt"
+  LC_ALL=C comm -23 "${SCRIPT_DIR}/blacklist.txt" "$OUT_FILE" > "${SCRIPT_DIR}/blacklist.txt.tmp"
+  mv "${SCRIPT_DIR}/blacklist.txt.tmp" "${SCRIPT_DIR}/blacklist.txt"
+  AFTER_BL="$(wc -l < "${SCRIPT_DIR}/blacklist.txt" | tr -d ' ')"
+  echo "  -> Pruned $((BEFORE_BL - AFTER_BL)) duplicates already in $(basename "$OUT_FILE"); blacklist.txt now has ${AFTER_BL} unique custom domains."
+fi
+
+echo "==> Done! Fetched: ${fetched}, Failed: ${failed}, Upstream domains: $(wc -l < "$OUT_FILE")"

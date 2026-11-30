@@ -6,8 +6,8 @@ Curated DNS blocklists tailored for Australian and home network use cases, compa
 
 | List | Raw URL | Description |
 | :--- | :--- | :--- |
-| **Combined Master List** | `https://githubusercontent.com` | Deduplicated merge of `blacklist.txt` and all active upstream feeds in `urls.txt` (`0.0.0.0 domain` format) |
-| **AU & Home Custom List** | `https://githubusercontent.com` | Hand-curated Australian (`*.com.au`) and home-network tracker/ad domains |
+| **Combined Master List** | `https://githubusercontent.com` | Deduplicated upstream blocklist generated from `urls.txt` (`0.0.0.0 domain` format) |
+| **AU & Home Custom List** | `https://githubusercontent.com` | Unique Australian (`*.com.au`) and home-network custom domains not already covered by `output.txt` |
 
 ## Repository Structure
 
