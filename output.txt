@@ -1,5 +1,5 @@
-# Generated: 2026-12-01 06:34:59 UTC
-# Domains: 871565
+# Generated: 2026-12-02 13:41:09 UTC
+# Domains: 871567
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -650187,6 +650187,7 @@
 0.0.0.0 rr1---sn-q4flrnlz.googlevideo.com
 0.0.0.0 rr1---sn-q4flrnsd.googlevideo.com
 0.0.0.0 rr1---sn-q4flrnsk.googlevideo.com
+0.0.0.0 rr1---sn-q4flrnsl.googlevideo.com
 0.0.0.0 rr1---sn-q4flrnss.googlevideo.com
 0.0.0.0 rr1---sn-q4fzen7e.googlevideo.com
 0.0.0.0 rr1---sn-q4fzen7r.googlevideo.com
@@ -650339,6 +650340,7 @@
 0.0.0.0 rr3---sn-5hnednsz.googlevideo.com
 0.0.0.0 rr3---sn-5hnekn7l.googlevideo.com
 0.0.0.0 rr3---sn-5hneknek.googlevideo.com
+0.0.0.0 rr3---sn-5uaezned.googlevideo.com
 0.0.0.0 rr3---sn-5uaeznez.c.2mdn.net
 0.0.0.0 rr3---sn-a5m7lnlz.googlevideo.com
 0.0.0.0 rr3---sn-a5mekn6l.googlevideo.com
