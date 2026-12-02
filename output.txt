@@ -1,5 +1,5 @@
-# Generated: 2026-12-02 19:52:06 UTC
-# Domains: 871571
+# Generated: 2026-12-02 23:30:59 UTC
+# Domains: 871573
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -133912,6 +133912,7 @@
 0.0.0.0 adwall.scupio.com
 0.0.0.0 adwalte.info
 0.0.0.0 adwangmai.com
+0.0.0.0 adwangmail.com
 0.0.0.0 adwarda.g2afse.com
 0.0.0.0 adware.000webhostapp.com
 0.0.0.0 adware.ilo134ulih.com
@@ -190897,6 +190898,7 @@
 0.0.0.0 bid.bid.mobuppsrtb.com
 0.0.0.0 bid.bidtox.com
 0.0.0.0 bid.brand-display.com
+0.0.0.0 bid.buluken.com
 0.0.0.0 bid.contextweb.com
 0.0.0.0 bid.dc3.videoamp.com
 0.0.0.0 bid.display.provenpixel.com
