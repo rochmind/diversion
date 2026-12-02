@@ -1,5 +1,5 @@
-# Generated: 2026-12-02 13:41:09 UTC
-# Domains: 871567
+# Generated: 2026-12-02 19:52:06 UTC
+# Domains: 871571
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -650176,6 +650176,7 @@
 0.0.0.0 rr1---sn-q4fl6nss.googlevideo.com
 0.0.0.0 rr1---sn-q4fl6nsy.googlevideo.com
 0.0.0.0 rr1---sn-q4fl6nz7.googlevideo.com
+0.0.0.0 rr1---sn-q4fl6nzy.googlevideo.com
 0.0.0.0 rr1---sn-q4flrn7y.googlevideo.com
 0.0.0.0 rr1---sn-q4flrne6.googlevideo.com
 0.0.0.0 rr1---sn-q4flrne7.googlevideo.com
@@ -650342,6 +650343,7 @@
 0.0.0.0 rr3---sn-5hneknek.googlevideo.com
 0.0.0.0 rr3---sn-5uaezned.googlevideo.com
 0.0.0.0 rr3---sn-5uaeznez.c.2mdn.net
+0.0.0.0 rr3---sn-5ualdnzs.googlevideo.com
 0.0.0.0 rr3---sn-a5m7lnlz.googlevideo.com
 0.0.0.0 rr3---sn-a5mekn6l.googlevideo.com
 0.0.0.0 rr3---sn-a5mekn6s.googlevideo.com
@@ -650375,6 +650377,7 @@
 0.0.0.0 rr3---sn-ojq4f5-5t.googlevideo.com
 0.0.0.0 rr3---sn-ojq4f5-5v.googlevideo.com
 0.0.0.0 rr3---sn-ojq4f5-c2.googlevideo.com
+0.0.0.0 rr3---sn-ojq4f5-c3.googlevideo.com
 0.0.0.0 rr3---sn-ojq4f5-c9.googlevideo.com
 0.0.0.0 rr3---sn-ojq4f5-cg.googlevideo.com
 0.0.0.0 rr3---sn-ojq4f5-ch.googlevideo.com
@@ -650478,6 +650481,7 @@
 0.0.0.0 rr4---sn-a5msen7z.googlevideo.com
 0.0.0.0 rr4---sn-a5msenek.googlevideo.com
 0.0.0.0 rr4---sn-ab5sznly.c.2mdn.net
+0.0.0.0 rr4---sn-aj5ua5-5o.googlevideo.com
 0.0.0.0 rr4---sn-ajab55-5v.googlevideo.com
 0.0.0.0 rr4---sn-bvvbaxivnuxq5uu-q4fs.googlevideo.com
 0.0.0.0 rr4---sn-bvvbaxivnuxq5uu-q4fz.googlevideo.com

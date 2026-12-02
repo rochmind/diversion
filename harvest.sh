@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE:-$0}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 URL_FILE="${1:-${SCRIPT_DIR}/urls.txt}"
 OUT_FILE="${2:-${SCRIPT_DIR}/output.txt}"
 
@@ -12,7 +12,9 @@ fi
 
 TMP_RAW="$(mktemp)"
 TMP_ONE="$(mktemp)"
-trap 'rm -f "$TMP_RAW" "$TMP_ONE"' EXIT
+TMP_BL_OLD="$(mktemp)"
+TMP_BL_BODY="$(mktemp)"
+trap 'rm -f "$TMP_RAW" "$TMP_ONE" "$TMP_BL_OLD" "$TMP_BL_BODY"' EXIT
 
 echo "==> Harvesting upstream blocklists from $(basename "$URL_FILE")..."
 fetched=0
@@ -69,22 +71,59 @@ OUT_COUNT="$(wc -l < "${OUT_FILE}.tmp" | tr -d ' ')"
 rm -f "${OUT_FILE}.tmp"
 
 if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
-  TMP_BL_BODY="$(mktemp)"
+  BEFORE_COUNT="$(tr -d '\r' < "${SCRIPT_DIR}/blacklist.txt" | grep -cvE '^[[:space:]]*(#|$)' || true)"
+  HEADER_COUNT="$(awk -F': ' '/^# Domains:/ { print $2; exit }' "${SCRIPT_DIR}/blacklist.txt" | tr -d '\r ')"
+
+  # Extract existing body (everything except Generated/Domains headers)
+  LC_ALL=C awk '/^# (Generated|Domains):/ { next } { sub(/\r$/, ""); print }' "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_OLD"
+
+  # Prune overlaps with output.txt, deduplicate, and normalize
   LC_ALL=C awk '
+    NR == FNR {
+      if ($1 == "0.0.0.0" && $2 != "") {
+        upstream[tolower($2)] = 1
+      }
+      next
+    }
     /^# (Generated|Domains):/ { next }
-    { print }
-  ' "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_BODY"
+    {
+      sub(/\r$/, "")
+      if ($0 ~ /^[[:space:]]*#/ || $0 ~ /^[[:space:]]*$/) {
+        print
+        next
+      }
+      sub(/#.*/, "")
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "")
+      if ($1 == "0.0.0.0" || $1 == "127.0.0.1" || $1 == "::" || $1 == "::1") {
+        domain = tolower($2)
+      } else if (NF == 1) {
+        domain = tolower($1)
+      } else {
+        next
+      }
+      if (domain == "" || (domain in upstream)) next
+      if (!seen[domain]++) {
+        print "0.0.0.0 " domain
+      }
+    }
+  ' "$OUT_FILE" "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_BODY"
 
   BL_COUNT="$(grep -c '^0\.0\.0\.0 ' "$TMP_BL_BODY" || true)"
-  {
-    echo "# Generated: ${GENERATED_AT}"
-    echo "# Domains: ${BL_COUNT}"
-    cat "$TMP_BL_BODY"
-  } > "${SCRIPT_DIR}/blacklist.txt.tmp"
+  PRUNED_COUNT=$((BEFORE_COUNT - BL_COUNT))
 
-  mv "${SCRIPT_DIR}/blacklist.txt.tmp" "${SCRIPT_DIR}/blacklist.txt"
-  rm -f "$TMP_BL_BODY"
-  echo "  -> Updated blacklist.txt header (${BL_COUNT} custom domains)."
+  # Only rewrite blacklist.txt if its body changed or its # Domains: header was inaccurate
+  if cmp -s "$TMP_BL_OLD" "$TMP_BL_BODY" && [ "$HEADER_COUNT" = "$BL_COUNT" ]; then
+    echo "  -> No changes in blacklist.txt (${BL_COUNT} custom domains); leaving file untouched."
+  else
+    {
+      echo "# Generated: ${GENERATED_AT}"
+      echo "# Domains: ${BL_COUNT}"
+      cat "$TMP_BL_BODY"
+    } > "${SCRIPT_DIR}/blacklist.txt.tmp"
+
+    mv "${SCRIPT_DIR}/blacklist.txt.tmp" "${SCRIPT_DIR}/blacklist.txt"
+    echo "  -> Updated blacklist.txt: ${BL_COUNT} custom domains (${PRUNED_COUNT} pruned/deduplicated)."
+  fi
 fi
 
 echo "==> Done! Fetched: ${fetched}, Failed: ${failed}, Upstream domains: ${OUT_COUNT}"
