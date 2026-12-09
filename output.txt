@@ -1,5 +1,5 @@
-# Generated: 2026-12-08 04:52:12 UTC
-# Domains: 871577
+# Generated: 2026-12-09 01:43:36 UTC
+# Domains: 871583
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -650205,6 +650205,7 @@
 0.0.0.0 rr1---sn-uhvcpax0n5-nh46.googlevideo.com
 0.0.0.0 rr1---sn-uhvcpax0n5-nh4l.googlevideo.com
 0.0.0.0 rr1---sn-uhvcpax0n5-nh4z.googlevideo.com
+0.0.0.0 rr1---sn-uhvcpax0n5-nj3e.googlevideo.com
 0.0.0.0 rr1---sn-vgqskn6d.googlevideo.com
 0.0.0.0 rr1---sn-vgqsrnld.c.2mdn.net
 0.0.0.0 rr1.sn-2obg05-ja.c.2mdn.net
@@ -650317,6 +650318,7 @@
 0.0.0.0 rr2---sn-uhvcpax0n5-nh4l.a1.googlevideo.com
 0.0.0.0 rr2---sn-uhvcpax0n5-nh4l.googlevideo.com
 0.0.0.0 rr2---sn-uhvcpax0n5-nh4z.googlevideo.com
+0.0.0.0 rr2---sn-uhvcpax0n5-nj3e.googlevideo.com
 0.0.0.0 rr2---sn-uhvcpax0n5-nwjl.googlevideo.com
 0.0.0.0 rr2.sn-a5mekn6l.googlevideo.com
 0.0.0.0 rr2.sn-a5meknzk.googlevideo.com
@@ -650360,6 +650362,7 @@
 0.0.0.0 rr3---sn-a5msenes.googlevideo.com
 0.0.0.0 rr3---sn-ab5sznly.c.2mdn.net
 0.0.0.0 rr3---sn-aigl6nl7.googlevideo.com
+0.0.0.0 rr3---sn-ajab55-55.googlevideo.com
 0.0.0.0 rr3---sn-ajab55-5a.googlevideo.com
 0.0.0.0 rr3---sn-bvvbaxivnuxq5uu-q4fz.googlevideo.com
 0.0.0.0 rr3---sn-h5qzened.c.2mdn.net
@@ -650464,6 +650467,7 @@
 0.0.0.0 rr4---sn-2oq4f5-cv.googlevideo.com
 0.0.0.0 rr4---sn-5hne6nsd.googlevideo.com
 0.0.0.0 rr4---sn-5hne6nsz.googlevideo.com
+0.0.0.0 rr4---sn-5hne6nzy.googlevideo.com
 0.0.0.0 rr4---sn-5hnednss.googlevideo.com
 0.0.0.0 rr4---sn-5hnekn7l.googlevideo.com
 0.0.0.0 rr4---sn-5uaezn6l.googlevideo.com
@@ -650581,6 +650585,7 @@
 0.0.0.0 rr4.sn-vgqsrnde.c.2mdn.net
 0.0.0.0 rr4.sn-vgqsrnzs.c.2mdn.net
 0.0.0.0 rr5---sn-2o5ua5-5o.googlevideo.com
+0.0.0.0 rr5---sn-2oab55-5i.googlevideo.com
 0.0.0.0 rr5---sn-2oq4f5-c4.googlevideo.com
 0.0.0.0 rr5---sn-2oq4f5-ca.googlevideo.com
 0.0.0.0 rr5---sn-2oq4f5-cc.googlevideo.com
@@ -650676,6 +650681,7 @@
 0.0.0.0 rr5---sn-q4flrnss.googlevideo.com
 0.0.0.0 rr5---sn-q4fzen7e.googlevideo.com
 0.0.0.0 rr5---sn-q4fzen7l.googlevideo.com
+0.0.0.0 rr5---sn-q4fzen7r.googlevideo.com
 0.0.0.0 rr5---sn-q4fzen7s.googlevideo.com
 0.0.0.0 rr5---sn-q4fzen7y.googlevideo.com
 0.0.0.0 rr5---sn-q4fzene6.googlevideo.com
