@@ -79,6 +79,16 @@ if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
 
   # Prune overlaps with output.txt, deduplicate, and normalize
   LC_ALL=C awk '
+    function flush_block(    cmd, i) {
+      if (block_len == 0) return
+      cmd = "LC_ALL=C sort"
+      for (i = 1; i <= block_len; i++) {
+        print block[i] | cmd
+      }
+      close(cmd)
+      delete block
+      block_len = 0
+    }
     NR == FNR {
       if ($1 == "0.0.0.0" && $2 != "") {
         upstream[tolower($2)] = 1
@@ -89,6 +99,7 @@ if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
     {
       sub(/\r$/, "")
       if ($0 ~ /^[[:space:]]*#/ || $0 ~ /^[[:space:]]*$/) {
+        flush_block()
         print
         next
       }
@@ -103,8 +114,11 @@ if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
       }
       if (domain == "" || (domain in upstream)) next
       if (!seen[domain]++) {
-        print "0.0.0.0 " domain
+        block[++block_len] = "0.0.0.0 " domain
       }
+    }
+    END {
+      flush_block()
     }
   ' "$OUT_FILE" "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_BODY"
 
