@@ -1,4 +1,4 @@
-# Generated: 2026-12-12 03:01:46 UTC
+# Generated: 2026-12-12 08:05:05 UTC
 # Domains: 295
 0.0.0.0 4.sophosxl.net
 0.0.0.0 a15-tb.isnssdk.com
@@ -35,6 +35,7 @@
 0.0.0.0 cirrusinsight.com
 0.0.0.0 click.edm.commsec.com.au
 0.0.0.0 clientmonitor.isnssdk.com
+0.0.0.0 clipzrzbnawew.com
 0.0.0.0 close.io
 0.0.0.0 collectors.au.sumologic.com
 0.0.0.0 constantcontact.com
@@ -275,6 +276,8 @@
 0.0.0.0 watson.events.data.microsoft.com
 0.0.0.0 web.frontapp.com
 0.0.0.0 webchat.dotdigital.com
+0.0.0.0 wmovies.cc
+0.0.0.0 wmovies.nl
 0.0.0.0 wshifen.com
 0.0.0.0 wup-24f7f3c7.nab.com.au
 0.0.0.0 wup-6a216a0f.au.v2.we-stats.com
@@ -287,11 +290,8 @@
 0.0.0.0 xqueue.de
 0.0.0.0 yesware.com
 0.0.0.0 yet-another-mail-merge.com
+0.0.0.0 zer0day.ch
 0.0.0.0 ziffimages.com
 0.0.0.0 zong-khi-v1.l.byteoversea.net
 0.0.0.0 zong-lhe-v1.l.byteoversea.net
 0.0.0.0 zoom.ada.support
-0.0.0.0 clipzrzbnawew.com
-0.0.0.0 zer0day.ch
-0.0.0.0 wmovies.cc
-0.0.0.0 wmovies.nl
