@@ -1,0 +1,17 @@
+name: Clean Old Workflow Runs
+on:
+  schedule:
+    - cron: '0 0 * * *' # Runs daily at midnight UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: igorjs/gh-actions-clean-workflow@v8
+        with:
+          runs_to_keep: 7
+          runs_older_than: 0
