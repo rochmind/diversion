@@ -1,5 +1,5 @@
-# Generated: 2026-12-17 20:23:32 UTC
-# Domains: 871585
+# Generated: 2026-12-18 20:23:50 UTC
+# Domains: 871588
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -504382,6 +504382,7 @@
 0.0.0.0 meta.pixlee.com
 0.0.0.0 meta.resetdigital.co
 0.0.0.0 meta.rtb.afafb.com
+0.0.0.0 meta.rtb.hurelax.com
 0.0.0.0 meta.shazamid.com.domain.name
 0.0.0.0 meta.triptease.io
 0.0.0.0 meta.turbotax.adlegend.com
@@ -650141,6 +650142,7 @@
 0.0.0.0 rr1---sn-hgn7rn7y.googlevideo.com
 0.0.0.0 rr1---sn-n4v7snlr.googlevideo.com
 0.0.0.0 rr1---sn-ntqe6n7k.googlevideo.com
+0.0.0.0 rr1---sn-ntqe6n7r.googlevideo.com
 0.0.0.0 rr1---sn-ntqe6nes.googlevideo.com
 0.0.0.0 rr1---sn-nx57ynse.c.2mdn.net
 0.0.0.0 rr1---sn-o097znzd.googlevideo.com
@@ -650619,6 +650621,7 @@
 0.0.0.0 rr5---sn-ab5l6ndr.googlevideo.com
 0.0.0.0 rr5---sn-ab5sznzz.c.2mdn.net
 0.0.0.0 rr5---sn-aigl6n6s.googlevideo.com
+0.0.0.0 rr5---sn-aigl6nsd.googlevideo.com
 0.0.0.0 rr5---sn-aigl6nzl.googlevideo.com
 0.0.0.0 rr5---sn-aj5ua5-59.googlevideo.com
 0.0.0.0 rr5---sn-aj5ua5-5g.googlevideo.com
