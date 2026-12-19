@@ -1,5 +1,5 @@
-# Generated: 2026-12-18 20:23:50 UTC
-# Domains: 871588
+# Generated: 2026-12-19 19:37:08 UTC
+# Domains: 871597
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -155898,6 +155898,7 @@
 0.0.0.0 api.faceapp.io.domain.name
 0.0.0.0 api.factors.ai
 0.0.0.0 api.familysearrch.org
+0.0.0.0 api.fanzz.tech
 0.0.0.0 api.faphouse.affise.com
 0.0.0.0 api.fastlane.affise.com
 0.0.0.0 api.fastly-otlp.eu01.nr-data.net
@@ -200205,6 +200206,7 @@
 0.0.0.0 bridge-bcolcs-prod1.pega.net
 0.0.0.0 bridge-home.net
 0.0.0.0 bridge.ame.admarketplace.net
+0.0.0.0 bridge.beteen.tech
 0.0.0.0 bridge.evgnet.com
 0.0.0.0 bridge.fra1.admarketplace.net
 0.0.0.0 bridge.groupm.com
@@ -493495,6 +493497,7 @@
 0.0.0.0 manapremiere.widget.criteo.com
 0.0.0.0 manapuram.com
 0.0.0.0 manaradocs.onesignal.com
+0.0.0.0 manartrol.online
 0.0.0.0 manas.telemetry.jivosite.com
 0.0.0.0 manasche.clickfunnels.com
 0.0.0.0 manastest1234.000webhostapp.com
@@ -547158,6 +547161,7 @@
 0.0.0.0 nuxuwhawo.com
 0.0.0.0 nuxwlc.cn
 0.0.0.0 nuyibu.pieper.de
+0.0.0.0 nuyila-nvp.maraz.tech
 0.0.0.0 nuyujp.barstoolsports.com
 0.0.0.0 nuzbyampvfdsss.com
 0.0.0.0 nv-2.liveaction.com
@@ -547308,6 +547312,7 @@
 0.0.0.0 nvs4fy.cdn-settings.appsflyersdk.com
 0.0.0.0 nvs4fy.inapps.appsflyersdk.com
 0.0.0.0 nvs4fy.launches.appsflyersdk.com
+0.0.0.0 nvskydaro.run
 0.0.0.0 nvsnv.ads.tremorhub.com
 0.0.0.0 nvstcorp-app.clickfunnels.com
 0.0.0.0 nvsucjifrawbf.online
@@ -560856,6 +560861,7 @@
 0.0.0.0 ontnkqwlnimav.online
 0.0.0.0 onto.sjv.io
 0.0.0.0 onton.mpnrs.com
+0.0.0.0 ontontors.com
 0.0.0.0 ontosocietyweary.com
 0.0.0.0 ontrack.ck.page
 0.0.0.0 ontrack.verticalhealth.net
@@ -578581,6 +578587,7 @@
 0.0.0.0 paviliongiddy.com
 0.0.0.0 pavillonfrance1.solution.weborama.fr
 0.0.0.0 paviorsdeodate.cyou
+0.0.0.0 pavirobe.run
 0.0.0.0 pavis.graftaftergomoults.qpon
 0.0.0.0 pavisordjerib.com
 0.0.0.0 pavle.exclusive-offers-su.click
@@ -643528,6 +643535,7 @@
 0.0.0.0 res.urioy.com
 0.0.0.0 res.viesti.sanoma.fi
 0.0.0.0 res.vserv.mobi
+0.0.0.0 res.xmoky.tech
 0.0.0.0 res.xxread.cn.domain.name
 0.0.0.0 res.your.riteaid.com.cname.campaign.adobe.com
 0.0.0.0 res09.bignox.com
@@ -693038,6 +693046,7 @@
 0.0.0.0 sobbingservingcolony.com
 0.0.0.0 sobbingvarypainting.com
 0.0.0.0 sobe-ai-sim.vercel.app
+0.0.0.0 sober.hely.tech
 0.0.0.0 soberanvil.com
 0.0.0.0 sobesed.com
 0.0.0.0 sobeviral.clickfunnels.com
