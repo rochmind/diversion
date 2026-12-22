@@ -1,5 +1,5 @@
-# Generated: 2026-12-12 08:05:05 UTC
-# Domains: 295
+# Generated: 2026-12-22 21:16:30 UTC
+# Domains: 297
 0.0.0.0 4.sophosxl.net
 0.0.0.0 a15-tb.isnssdk.com
 0.0.0.0 a16-tb.isnssdk.com
@@ -143,6 +143,7 @@
 0.0.0.0 mailpgn.com
 0.0.0.0 maliva-normal-lb.byteoversea.net
 0.0.0.0 mandrillapp.com
+0.0.0.0 marketing-cms-prod-us.s3.us-east-1.amazonaws.com
 0.0.0.0 marketing.intercom-mail-200.com
 0.0.0.0 mcs-spinnaker-2103948255.us-east-2.elb.amazonaws.com
 0.0.0.0 mixmax.com
@@ -177,7 +178,6 @@
 0.0.0.0 patrol-sg.isnssdk.com
 0.0.0.0 patrol-sg.snssdk.com
 0.0.0.0 patrol.snssdk.com
-0.0.0.0 marketing-cms-prod-us.s3.us-east-1.amazonaws.com
 0.0.0.0 paywall-h5-prod-us.addx.live
 0.0.0.0 ping.answerbook.com
 0.0.0.0 plentymarkets.com
