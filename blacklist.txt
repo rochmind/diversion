@@ -177,6 +177,8 @@
 0.0.0.0 patrol-sg.isnssdk.com
 0.0.0.0 patrol-sg.snssdk.com
 0.0.0.0 patrol.snssdk.com
+0.0.0.0 marketing-cms-prod-us.s3.us-east-1.amazonaws.com
+0.0.0.0 paywall-h5-prod-us.addx.live
 0.0.0.0 ping.answerbook.com
 0.0.0.0 plentymarkets.com
 0.0.0.0 polymail.io
