@@ -9,7 +9,7 @@ for arg in "$@"; do
     -h|--help)
       echo "Usage: $0 [--apply] [target_list_file] [reference_list_file]"
       echo "  --apply              Overwrite target_list_file with pruned unique domains (default: dry-run)"
-      echo "  target_list_file     File to check for duplicates (default: ./blacklist.txt)"
+      echo "  target_list_file     File to check for duplicates (default: ./denylist.txt)"
       echo "  reference_list_file  Reference master list to compare against (default: ./output.txt)"
       exit 0
       ;;
@@ -22,7 +22,7 @@ for arg in "$@"; do
   esac
 done
 
-TARGET_FILE="${ARGS[0]:-./blacklist.txt}"
+TARGET_FILE="${ARGS[0]:-./denylist.txt}"
 REFERENCE_FILE="${ARGS[1]:-./output.txt}"
 
 if [ ! -f "$TARGET_FILE" ]; then

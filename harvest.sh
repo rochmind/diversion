@@ -70,12 +70,12 @@ OUT_COUNT="$(wc -l < "${OUT_FILE}.tmp" | tr -d ' ')"
 } > "$OUT_FILE"
 rm -f "${OUT_FILE}.tmp"
 
-if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
-  BEFORE_COUNT="$(tr -d '\r' < "${SCRIPT_DIR}/blacklist.txt" | grep -cvE '^[[:space:]]*(#|$)' || true)"
-  HEADER_COUNT="$(awk -F': ' '/^# Domains:/ { print $2; exit }' "${SCRIPT_DIR}/blacklist.txt" | tr -d '\r ')"
+if [ -f "${SCRIPT_DIR}/denylist.txt" ]; then
+  BEFORE_COUNT="$(tr -d '\r' < "${SCRIPT_DIR}/denylist.txt" | grep -cvE '^[[:space:]]*(#|$)' || true)"
+  HEADER_COUNT="$(awk -F': ' '/^# Domains:/ { print $2; exit }' "${SCRIPT_DIR}/denylist.txt" | tr -d '\r ')"
 
   # Extract existing body (everything except Generated/Domains headers)
-  LC_ALL=C awk '/^# (Generated|Domains):/ { next } { sub(/\r$/, ""); print }' "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_OLD"
+  LC_ALL=C awk '/^# (Generated|Domains):/ { next } { sub(/\r$/, ""); print }' "${SCRIPT_DIR}/denylist.txt" > "$TMP_BL_OLD"
 
   # Prune overlaps with output.txt, deduplicate, and normalize
   LC_ALL=C awk '
@@ -120,23 +120,23 @@ if [ -f "${SCRIPT_DIR}/blacklist.txt" ]; then
     END {
       flush_block()
     }
-  ' "$OUT_FILE" "${SCRIPT_DIR}/blacklist.txt" > "$TMP_BL_BODY"
+  ' "$OUT_FILE" "${SCRIPT_DIR}/denylist.txt" > "$TMP_BL_BODY"
 
   BL_COUNT="$(grep -c '^0\.0\.0\.0 ' "$TMP_BL_BODY" || true)"
   PRUNED_COUNT=$((BEFORE_COUNT - BL_COUNT))
 
-  # Only rewrite blacklist.txt if its body changed or its # Domains: header was inaccurate
+  # Only rewrite denylist.txt if its body changed or its # Domains: header was inaccurate
   if cmp -s "$TMP_BL_OLD" "$TMP_BL_BODY" && [ "$HEADER_COUNT" = "$BL_COUNT" ]; then
-    echo "  -> No changes in blacklist.txt (${BL_COUNT} custom domains); leaving file untouched."
+    echo "  -> No changes in denylist.txt (${BL_COUNT} custom domains); leaving file untouched."
   else
     {
       echo "# Generated: ${GENERATED_AT}"
       echo "# Domains: ${BL_COUNT}"
       cat "$TMP_BL_BODY"
-    } > "${SCRIPT_DIR}/blacklist.txt.tmp"
+    } > "${SCRIPT_DIR}/denylist.txt.tmp"
 
-    mv "${SCRIPT_DIR}/blacklist.txt.tmp" "${SCRIPT_DIR}/blacklist.txt"
-    echo "  -> Updated blacklist.txt: ${BL_COUNT} custom domains (${PRUNED_COUNT} pruned/deduplicated)."
+    mv "${SCRIPT_DIR}/denylist.txt.tmp" "${SCRIPT_DIR}/denylist.txt"
+    echo "  -> Updated denylist.txt: ${BL_COUNT} custom domains (${PRUNED_COUNT} pruned/deduplicated)."
   fi
 fi
 
