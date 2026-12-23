@@ -166,6 +166,9 @@
 0.0.0.0 nba2k20-ws-telem.aws.2ksports.com
 0.0.0.0 nba2k21-ws-telem.aws.2ksports.com
 0.0.0.0 nba2k22-ws-telem.aws.2ksports.com
+0.0.0.0 nba2k23-ws-telem.aws.2ksports.com
+0.0.0.0 nba2k24-ws-telem.aws.2ksports.com
+0.0.0.0 nba2k25-ws-telem.aws.2ksports.com
 0.0.0.0 nba2k26-ws-telem.aws.2ksports.com
 0.0.0.0 nethunt.com
 0.0.0.0 neustar.biz
