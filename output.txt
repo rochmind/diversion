@@ -1,5 +1,5 @@
-# Generated: 2026-12-23 21:08:33 UTC
-# Domains: 871601
+# Generated: 2026-12-24 21:08:03 UTC
+# Domains: 871602
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -127877,6 +127877,7 @@
 0.0.0.0 ads-rtb.iionads.com
 0.0.0.0 ads-rtl.adhese.com
 0.0.0.0 ads-sallinggroup.adhese.com
+0.0.0.0 ads-sams.roocdn.com
 0.0.0.0 ads-sanoma.adhese.com
 0.0.0.0 ads-sbs.adhese.com
 0.0.0.0 ads-sc2-lb2.adsymptotic.com
