@@ -37,6 +37,7 @@
 0.0.0.0 clientmonitor.isnssdk.com
 0.0.0.0 clipzrzbnawew.com
 0.0.0.0 close.io
+0.0.0.0 collect.nab.com.au
 0.0.0.0 collectors.au.sumologic.com
 0.0.0.0 constantcontact.com
 0.0.0.0 contactlab.it
@@ -158,6 +159,7 @@
 0.0.0.0 mon.musical.ly.edgesuite.net
 0.0.0.0 mon.tiktokv.com.edgesuite.net
 0.0.0.0 monitor.isnssdk.com
+0.0.0.0 mps.nab.com.au.greylabeldelivery.com
 0.0.0.0 musemuse.cn
 0.0.0.0 musically-alternate.app.link
 0.0.0.0 musically.app.link
