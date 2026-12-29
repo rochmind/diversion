@@ -18,14 +18,15 @@ jobs:
 
       - name: Run upload.sh (harvest + stat update)
         run: |
-          chmod +x ./harvest.sh ./upload.sh
+          chmod +x ./harvest.sh ./upload.sh ./to-ublock.sh
           ./upload.sh
+          ./to-ublock.sh
 
       - name: Commit and push if blocklist changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add denylist.txt output.txt stat.txt
+          git add denylist.txt denylist-ublock.txt output.txt stat.txt
           if git diff --cached --quiet; then
             echo "No blocklist changes detected; skipping commit."
             exit 0
