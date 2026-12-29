@@ -14,6 +14,35 @@ TMP_BODY="$(mktemp)"
 trap 'rm -f "$TMP_BODY"' EXIT
 
 LC_ALL=C awk '
+  function extract_domain(line,    d) {
+    sub(/\r$/, "", line)
+    if (line ~ /^[[:space:]]*$/ || line ~ /^[[:space:]]*#/) return ""
+    sub(/#.*/, "", line)
+    gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+    split(line, f, /[[:space:]]+/)
+    if (f[1] == "0.0.0.0" || f[1] == "127.0.0.1" || f[1] == "::" || f[1] == "::1") {
+      d = tolower(f[2])
+    } else if (length(f) == 1) {
+      d = tolower(f[1])
+    } else {
+      return ""
+    }
+    if (d == "" || d == "0.0.0.0" || d == "127.0.0.1") return ""
+    return d
+  }
+  function has_parent(d,    pos, parent) {
+    parent = d
+    while ((pos = index(parent, ".")) > 0) {
+      parent = substr(parent, pos + 1)
+      if (parent in domains) return 1
+    }
+    return 0
+  }
+  NR == FNR {
+    d = extract_domain($0)
+    if (d != "") domains[d] = 1
+    next
+  }
   /^# (Generated|Domains):/ { next }
   {
     sub(/\r$/, "")
@@ -26,21 +55,13 @@ LC_ALL=C awk '
       print
       next
     }
-    sub(/#.*/, "")
-    gsub(/^[[:space:]]+|[[:space:]]+$/, "")
-    if ($1 == "0.0.0.0" || $1 == "127.0.0.1" || $1 == "::" || $1 == "::1") {
-      domain = tolower($2)
-    } else if (NF == 1) {
-      domain = tolower($1)
-    } else {
-      next
-    }
-    if (domain == "" || domain == "0.0.0.0" || domain == "127.0.0.1") next
+    domain = extract_domain($0)
+    if (domain == "" || has_parent(domain)) next
     if (!seen[domain]++) {
       print "||" domain "^"
     }
   }
-' "$IN_FILE" > "$TMP_BODY"
+' "$IN_FILE" "$IN_FILE" > "$TMP_BODY"
 
 ENTRY_COUNT="$(grep -c '^||' "$TMP_BODY" || true)"
 GENERATED_AT="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
