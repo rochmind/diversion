@@ -1,6 +1,6 @@
 ! Title: Diversion Denylist (uBlock Origin)
-! Last modified: 2026-12-29 22:03:38 UTC
-! Entries: 209
+! Last modified: 2026-12-30 23:48:52 UTC
+! Entries: 210
 ||4.sophosxl.net^
 ||aax-fe.amazon.com.au^
 ||acsechocaptiveportal.com^
@@ -55,6 +55,7 @@
 ||gecko-va.musical.ly^
 ||gecko-va.musical.ly.edgesuite.net^
 ||gecko-va.tiktokv.com.edgesuite.net^
+||glitch-us.vicoo.tech^
 ||gmass.co^
 ||graph-fallback.facebook.com^
 ||graph-fallback.instagram.com^

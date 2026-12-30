@@ -1,5 +1,5 @@
-# Generated: 2026-12-29 22:03:37 UTC
-# Domains: 871636
+# Generated: 2026-12-30 23:48:51 UTC
+# Domains: 871650
 0.0.0.0 0--skitch--0.tt.omtrdc.net
 0.0.0.0 0-0-0-birkart-clws-ifs-globalmn.net.daraz.com
 0.0.0.0 0-0-stagemn.net.daraz.com
@@ -134182,6 +134182,7 @@
 0.0.0.0 adx.exiber.com
 0.0.0.0 adx.fiksu.com
 0.0.0.0 adx.fotoaparat.cz
+0.0.0.0 adx.frumdle.com
 0.0.0.0 adx.fulcrum.com.fj
 0.0.0.0 adx.g.doubleclick-cn.net
 0.0.0.0 adx.g.doubleclick.net
@@ -650182,6 +650183,7 @@
 0.0.0.0 rr1---sn-ojq4f5-cv.googlevideo.com
 0.0.0.0 rr1---sn-ojq4f5-cw.googlevideo.com
 0.0.0.0 rr1---sn-p5qlsndd.c.2mdn.net
+0.0.0.0 rr1---sn-q4fl6n66.googlevideo.com
 0.0.0.0 rr1---sn-q4fl6n6d.googlevideo.com
 0.0.0.0 rr1---sn-q4fl6n6y.googlevideo.com
 0.0.0.0 rr1---sn-q4fl6nd6.googlevideo.com
@@ -650287,6 +650289,7 @@
 0.0.0.0 rr2---sn-ntqe6nee.googlevideo.com
 0.0.0.0 rr2---sn-nx5s7n7s.c.2mdn.net
 0.0.0.0 rr2---sn-ojq4f5-18.googlevideo.com
+0.0.0.0 rr2---sn-ojq4f5-1m.googlevideo.com
 0.0.0.0 rr2---sn-ojq4f5-1t.googlevideo.com
 0.0.0.0 rr2---sn-ojq4f5-51.googlevideo.com
 0.0.0.0 rr2---sn-ojq4f5-58.googlevideo.com
@@ -650316,6 +650319,7 @@
 0.0.0.0 rr2---sn-q4fl6ns6.googlevideo.com
 0.0.0.0 rr2---sn-q4fl6ns7.googlevideo.com
 0.0.0.0 rr2---sn-q4fl6nsr.c.2mdn.net
+0.0.0.0 rr2---sn-q4fl6nss.googlevideo.com
 0.0.0.0 rr2---sn-q4fl6nsy.googlevideo.com
 0.0.0.0 rr2---sn-q4fl6nz7.googlevideo.com
 0.0.0.0 rr2---sn-q4fl6nzy.googlevideo.com
@@ -650331,6 +650335,7 @@
 0.0.0.0 rr2---sn-q4flrnld.googlevideo.com
 0.0.0.0 rr2---sn-q4flrnlz.googlevideo.com
 0.0.0.0 rr2---sn-q4flrnsk.googlevideo.com
+0.0.0.0 rr2---sn-q4flrnsl.googlevideo.com
 0.0.0.0 rr2---sn-q4flrnss.googlevideo.com
 0.0.0.0 rr2---sn-q4fzen7e.googlevideo.com
 0.0.0.0 rr2---sn-q4fzen7l.googlevideo.com
@@ -650403,6 +650408,7 @@
 0.0.0.0 rr3---sn-bvvbaxivnuxq5uu-q4fz.googlevideo.com
 0.0.0.0 rr3---sn-h5qzened.c.2mdn.net
 0.0.0.0 rr3---sn-hgn7rn7r.googlevideo.com
+0.0.0.0 rr3---sn-hgn7rnee.googlevideo.com
 0.0.0.0 rr3---sn-hgn7yn7s.googlevideo.com
 0.0.0.0 rr3---sn-ntqe6n76.googlevideo.com
 0.0.0.0 rr3---sn-ntqe6nes.googlevideo.com
@@ -650443,7 +650449,9 @@
 0.0.0.0 rr3---sn-q4fl6nsl.googlevideo.com
 0.0.0.0 rr3---sn-q4fl6nsr.googlevideo.com
 0.0.0.0 rr3---sn-q4fl6nss.googlevideo.com
+0.0.0.0 rr3---sn-q4fl6nsy.googlevideo.com
 0.0.0.0 rr3---sn-q4fl6nz6.googlevideo.com
+0.0.0.0 rr3---sn-q4fl6nz7.googlevideo.com
 0.0.0.0 rr3---sn-q4flrn7y.googlevideo.com
 0.0.0.0 rr3---sn-q4flrne6.googlevideo.com
 0.0.0.0 rr3---sn-q4flrne7.googlevideo.com
@@ -650504,6 +650512,7 @@
 0.0.0.0 rr4---sn-2oq4f5-ca.googlevideo.com
 0.0.0.0 rr4---sn-2oq4f5-cc.googlevideo.com
 0.0.0.0 rr4---sn-2oq4f5-cv.googlevideo.com
+0.0.0.0 rr4---sn-5hne6n6l.googlevideo.com
 0.0.0.0 rr4---sn-5hne6nsd.googlevideo.com
 0.0.0.0 rr4---sn-5hne6nsz.googlevideo.com
 0.0.0.0 rr4---sn-5hne6nzy.googlevideo.com
@@ -650638,6 +650647,7 @@
 0.0.0.0 rr5---sn-4g5ednsy.googlevideo.com
 0.0.0.0 rr5---sn-5hne6nsd.googlevideo.com
 0.0.0.0 rr5---sn-5hne6nsr.googlevideo.com
+0.0.0.0 rr5---sn-5hne6nz6.googlevideo.com
 0.0.0.0 rr5---sn-5hne6nzy.googlevideo.com
 0.0.0.0 rr5---sn-5hneknee.googlevideo.com
 0.0.0.0 rr5---sn-5hneknek.googlevideo.com
@@ -652812,6 +652822,7 @@
 0.0.0.0 rtbadsmylive.com
 0.0.0.0 rtbadzesto.com
 0.0.0.0 rtbadzesto.rtb-eu.ak-is2.net
+0.0.0.0 rtbai.com
 0.0.0.0 rtbanalytics.com
 0.0.0.0 rtbapi.douyucdn.cn
 0.0.0.0 rtbasia.com
@@ -703238,6 +703249,8 @@
 0.0.0.0 ssp.surfy.space
 0.0.0.0 ssp.tanx.com
 0.0.0.0 ssp.tappx.com
+0.0.0.0 ssp.taxsdk.com
+0.0.0.0 ssp.taxsdkgo.com
 0.0.0.0 ssp.teamviewerdownload.com
 0.0.0.0 ssp.tenmax.io
 0.0.0.0 ssp.theadx.com
@@ -724028,6 +724041,7 @@
 0.0.0.0 taxslayer.com.ssl.d1.sc.omtrdc.net
 0.0.0.0 taxslayer.sc.omtrdc.net
 0.0.0.0 taxslayerllc.demdex.net
+0.0.0.0 taxssp.com
 0.0.0.0 taxu.webflow.info
 0.0.0.0 taxwaxgrego.com
 0.0.0.0 taxy09-launches.appsflyersdk.com
