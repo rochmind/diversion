@@ -1,5 +1,5 @@
 ! Title: Diversion Denylist (uBlock Origin)
-! Last modified: 2026-12-30 23:48:52 UTC
+! Last modified: 2026-12-31 21:45:05 UTC
 ! Entries: 210
 ||4.sophosxl.net^
 ||aax-fe.amazon.com.au^
