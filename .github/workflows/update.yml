@@ -31,6 +31,8 @@ jobs:
             echo "No blocklist changes detected; skipping commit."
             exit 0
           fi
-          COUNT="$(grep -c '^0\.0\.0\.0 ' output.txt || true)"
-          git commit -m "chore: update blocklist (${COUNT} unique domains)"
+          OUT_COUNT="$(grep -c '^0\.0\.0\.0 ' output.txt || true)"
+          DENY_COUNT="$(grep -c '^0\.0\.0\.0 ' denylist.txt || true)"
+          UBO_COUNT="$(grep -c '^||' denylist-ublock.txt || true)"
+          git commit -m "chore: update blocklist (${OUT_COUNT} upstream, ${DENY_COUNT} denylist, ${UBO_COUNT} ublock)"
           git push

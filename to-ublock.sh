@@ -64,6 +64,19 @@ LC_ALL=C awk '
 ' "$IN_FILE" "$IN_FILE" > "$TMP_BODY"
 
 ENTRY_COUNT="$(grep -c '^||' "$TMP_BODY" || true)"
+
+if [ -f "$OUT_FILE" ]; then
+  TMP_OLD="$(mktemp)"
+  trap 'rm -f "$TMP_BODY" "$TMP_OLD"' EXIT
+  LC_ALL=C awk '/^! (Title|Last modified|Entries):/ { next } { sub(/\r$/, ""); print }' "$OUT_FILE" > "$TMP_OLD"
+  HEADER_COUNT="$(awk -F': ' '/^! Entries:/ { print $2; exit }' "$OUT_FILE" | tr -d '\r ')"
+
+  if cmp -s "$TMP_OLD" "$TMP_BODY" && [ "$HEADER_COUNT" = "$ENTRY_COUNT" ]; then
+    echo "No changes in ${OUT_FILE} (${ENTRY_COUNT} rules); leaving file untouched."
+    exit 0
+  fi
+fi
+
 GENERATED_AT="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 
 {
